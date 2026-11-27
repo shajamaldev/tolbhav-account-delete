@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Cloud Data — TolBhav Calculator</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d47a1;
+      --accent-soft: rgba(13, 71, 161, 0.08);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.08);
+      --border: #e2e8f0;
+      --input-bg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --border: #334155;
+        --input-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 1.8rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); font-size: 0.97rem; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .box-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .box-safe {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .box h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+    .form-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    label:first-child { margin-top: 0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--success);
+      font-weight: 600;
+      display: none;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      font-size: 0.9em;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Account &amp; Cloud Data Deletion Request — TolBhav Calculator</h1>
+    <div class="meta">
+      <strong>Application Name:</strong> TolBhav Calculator (<code>com.til.bhav.cal.sjapp</code>)<br />
+      <strong>Official Deletion &amp; Grievance Support Email:</strong>
+      <a href="mailto:stapearnsupport@gmail.com">stapearnsupport@gmail.com</a><br />
+      <strong>Compliance:</strong> Google Play Account Deletion Policy, DPDP Act 2023 (India), IT Rules 2011/2021, and GDPR Right to Erasure.
+    </div>
+
+    <p>
+      TolBhav Calculator allows you to permanently delete your <strong>Udhaar Cloud Account</strong> and all associated cloud data either <strong>instantly inside the app</strong> or <strong>by submitting an email deletion request</strong> on this page (even if you have already uninstalled the app).
+    </p>
+
+    <h2>1. Option A — Instant In-App Account Deletion (Recommended)</h2>
+    <p>If you still have the TolBhav Calculator app installed on your Android phone:</p>
+    <ol>
+      <li>Open <strong>TolBhav Calculator</strong> and go to <strong>Settings &rarr; Udhaar Cloud Account</strong> (or <strong>Settings &rarr; Privacy &amp; Security &rarr; Account &amp; Data Deletion Request</strong>).</li>
+      <li>Tap <strong>Delete Account &amp; Cloud Data</strong>.</li>
+      <li>Type <code>DELETE</code> in the confirmation box and confirm (re-authenticate with Google or your password if prompted).</li>
+      <li>Your Firebase Authentication account and all Cloud Firestore Udhaar records are <strong>permanently deleted immediately</strong>.</li>
+    </ol>
+
+    <h2>2. Option B — Request Account Deletion via Email (Web / Without App)</h2>
+    <p>
+      If you cannot access the app or prefer to request deletion via email, fill out the form below to open your email app with a pre-filled deletion request to <strong>stapearnsupport@gmail.com</strong>, or copy the request template and email us directly.
+    </p>
+
+    <div class="form-card">
+      <label for="regEmail">Registered Account Email Address (Google Sign-In or Email Login) *</label>
+      <input type="email" id="regEmail" placeholder="e.g., yourname@gmail.com" required />
+
+      <label for="loginMethod">How did you sign in to TolBhav Calculator?</label>
+      <select id="loginMethod">
+        <option value="Google Sign-In">Google Sign-In</option>
+        <option value="Email & Password">Email &amp; Password</option>
+        <option value="Not Sure">Not Sure</option>
+      </select>
+
+      <label for="requestType">What would you like to delete?</label>
+      <select id="requestType">
+        <option value="Delete Full Account + All Cloud Udhaar Data">Delete Full Account + All Cloud Udhaar Data (Permanent)</option>
+        <option value="Delete Cloud Udhaar Data Only (Keep Account)">Delete Cloud Udhaar Data Only (Keep Account)</option>
+      </select>
+
+      <label for="reason">Additional Notes / Reason (Optional)</label>
+      <textarea id="reason" placeholder="Optional: Any extra details to help us verify and process your request quickly."></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="sendDeletionEmail()">
+          Send Deletion Request Email
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="copyDeletionRequest()">
+          Copy Email Template
+        </button>
+      </div>
+      <div id="copyStatus" class="status-msg">
+        Request copied to clipboard! Please email it to stapearnsupport@gmail.com from your registered email address.
+      </div>
+    </div>
+
+    <h2>3. What Data Is Deleted vs. Kept</h2>
+    <div class="grid">
+      <div class="box box-danger">
+        <h3>Permanently Deleted from Cloud</h3>
+        <ul>
+          <li>Your <strong>Firebase Authentication account</strong> (UID, email address, display name, and login credentials).</li>
+          <li>All <strong>Udhaar customer profiles</strong> stored under <code>/users/{uid}/customers</code> in Cloud Firestore.</li>
+          <li>All <strong>Udhaar credit &amp; payment ledger transactions</strong> stored in Cloud Firestore.</li>
+          <li>When deleted inside the app, your phone's local Udhaar cache is also wiped immediately.</li>
+        </ul>
+      </div>
+      <div class="box box-safe">
+        <h3>On-Device Data (Controlled by You)</h3>
+        <ul>
+          <li>Customer Bills, Daily Sales &amp; Expenses, Stock Records, Price Comparisons, and Calculator History are stored <strong>only on your phone</strong> and never on our servers.</li>
+          <li>Deleting your cloud account does not harm your local phone bills, sales, or stock records.</li>
+          <li>To wipe all local phone data as well, tap <strong>Settings &rarr; Clear All Data</strong> inside the app or uninstall the app.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>4. Verification, Retention &amp; Processing Timeline</h2>
+    <ul>
+      <li><strong>Ownership Verification:</strong> To protect your business records from unauthorized deletion requests by third parties, please send the email from your registered account email address (or reply to our verification email sent to that address).</li>
+      <li><strong>Processing SLA:</strong> All verified email deletion requests are processed within <strong>7 working days</strong> (and strictly within the 15-day statutory window under Indian DPDP / IT Rules).</li>
+      <li><strong>Zero Post-Deletion Retention:</strong> Once deleted, your Firebase Auth account and Cloud Firestore Udhaar documents are permanently erased and cannot be recovered.</li>
+    </ul>
+
+    <h2>5. Direct Contact &amp; Grievance Officer</h2>
+    <p>
+      If you have any questions or legal/privacy concerns regarding account deletion, contact:<br />
+      <strong>Email:</strong> <a href="mailto:stapearnsupport@gmail.com">stapearnsupport@gmail.com</a><br />
+      <strong>Subject:</strong> <code>Account &amp; Data Deletion Request - TolBhav Calculator</code>
+    </p>
+
+    <footer>
+      &copy; 2026 TolBhav Calculator (<code>com.til.bhav.cal.sjapp</code>). All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    function buildEmailPayload() {
+      var email = (document.getElementById('regEmail').value || '').trim() || '[Enter your registered email]';
+      var method = document.getElementById('loginMethod').value;
+      var reqType = document.getElementById('requestType').value;
+      var reason = (document.getElementById('reason').value || '').trim() || 'N/A';
+
+      var subject = 'Account & Data Deletion Request - TolBhav Calculator';
+      var body =
+        'Hello TolBhav Calculator Support / Grievance Officer,\n\n' +
+        'I request permanent deletion of my TolBhav Calculator account and associated cloud data as detailed below:\n\n' +
+        '- App Name: TolBhav Calculator (com.til.bhav.cal.sjapp)\n' +
+        '- Registered Account Email: ' + email + '\n' +
+        '- Sign-In Method: ' + method + '\n' +
+        '- Request Type: ' + reqType + '\n' +
+        '- Additional Notes: ' + reason + '\n\n' +
+        'I understand that this action is permanent and will irrevocably erase my Cloud Firestore Udhaar records and Firebase Authentication account.\n\n' +
+        'Thank you.';
+      return { subject: subject, body: body };
+    }
+
+    function sendDeletionEmail() {
+      var payload = buildEmailPayload();
+      var mailto = 'mailto:stapearnsupport@gmail.com?subject=' +
+        encodeURIComponent(payload.subject) +
+        '&body=' + encodeURIComponent(payload.body);
+      window.location.href = mailto;
+    }
+
+    function copyDeletionRequest() {
+      var payload = buildEmailPayload();
+      var fullText = 'To: stapearnsupport@gmail.com\nSubject: ' + payload.subject + '\n\n' + payload.body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText);
+      }
+      var status = document.getElementById('copyStatus');
+      if (status) {
+        status.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
